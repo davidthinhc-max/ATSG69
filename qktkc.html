@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Mặt Trời - Khám Phá Vũ Trụ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Background vũ trụ */
+        .stars-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Navigation Menu */
+        .navbar {
+            background: rgba(10, 15, 30, 0.95);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .navbar a {
+            color: #4a90e2;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .navbar a:hover {
+            background: #4a90e2;
+            color: white;
+            border-color: #4a90e2;
+            box-shadow: 0 0 15px rgba(74, 144, 226, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .navbar a.active {
+            background: rgba(74, 144, 226, 0.3);
+            border-color: #4a90e2;
+        }
+
+        /* Header/Banner */
+        .header {
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            padding: 50px 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            color: white;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            margin-bottom: 15px;
+        }
+
+        .banner {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            margin: 20px auto;
+            max-width: 900px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .banner h2 {
+            color: #0099cc;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .banner p {
+            color: #333;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Phần nội dung chính */
+        .main-content {
+            background: linear-gradient(135deg, #ff9a56, #ff6a33);
+            padding: 40px 20px;
+            margin-top: 30px;
+        }
+
+        .main-content h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 40px;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .content-box {
+            background: rgba(255, 255, 220, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .content-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .content-box img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .content-box h3 {
+            color: #ff6a33;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .content-box p {
+            color: #333;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #e63946, #f1c40f);
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .footer h3 {
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+        }
+
+        .footer p {
+            color: white;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 15px;
+            line-height: 1.6;
+        }
+
+        .footer-info {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar ul {
+                gap: 10px;
+                padding: 0 10px;
+            }
+
+            .navbar a {
+                font-size: 0.9rem;
+                padding: 8px 12px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .banner h2 {
+                font-size: 1.5rem;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .main-content h2,
+            .footer h3 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background sao -->
+    <div class="stars-background" id="stars"></div>
+
+    <!-- Navigation Menu -->
+    <nav class="navbar">
+        <ul>
+            <li><a href="#home" class="active">🏠 Trang Chủ</a></li>
+            <li><a href="#overview">🌟 Tổng Quan</a></li>
+            <li><a href="#planets">🪐 Hành Tinh</a></li>
+            <li><a href="#location">🌀 Vị Trí</a></li>
+            <li><a href="https://davidthinhc-max.github.io/anhtraisaygex2/" target="_blank">🎮 Mô Phỏng 3D</a></li>
+        </ul>
+    </nav>
+
+    <!-- Header -->
+    <div class="header" id="home">
+        <h1>🌌 Tám Thế Giới Quanh Một Vết Thương Vàng 🌌</h1>
+    </div>
+
+    <!-- Banner -->
+    <div class="banner" id="overview">
+        <h2>Ngôi Nhà Vũ Trụ Của Chúng Ta</h2>
+        <p>
+            4,6 tỷ năm trước, từ đám mây bụi vũ trụ, một kỳ tích đã ra đời. Mặt Trời thức dậy, 
+            8 hành tinh xếp hàng theo quỹ đạo hoàn hảo, hơn 200 mặt trăng nhảy múa, 
+            và hàng tỷ thiên thể cùng tạo nên một giao hưởng vũ trụ tuyệt đẹp - Hệ Mặt Trời của chúng ta.
+        </p>
+    </div>
+
+    <!-- Nội dung chính -->
+    <div class="main-content" id="planets">
+        <h2>Các Hành Tinh Chính</h2>
+        
+        <div class="content-grid">
+            <!-- Box 1: Hành tinh đá -->
+            <div class="content-box">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Cdefs%3E%3CradialGradient id='mercury'%3E%3Cstop offset='0%25' stop-color='%23C0C0C0'/%3E%3Cstop offset='70%25' stop-color='%23808080'/%3E%3Cstop offset='100%25' stop-color='%23404040'/%3E%3C/radialGradient%3E%3CradialGradient id='venus'%3E%3Cstop offset='0%25' stop-color='%23FFF4CC'/%3E%3Cstop offset='50%25' stop-color='%23E3BB76'/%3E%3Cstop offset='100%25' stop-color='%23C9A869'/%3E%3C/radialGradient%3E%3CradialGradient id='earth'%3E%3Cstop offset='0%25' stop-color='%2387CEEB'/%3E%3Cstop offset='40%25' stop-color='%2322A6F2'/%3E%3Cstop offset='100%25' stop-color='%231E3A8A'/%3E%3C/radialGradient%3E%3CradialGradient id='mars'%3E%3Cstop offset='0%25' stop-color='%23FF8C69'/%3E%3Cstop offset='60%25' stop-color='%23FF5733'/%3E%3Cstop offset='100%25' stop-color='%23C62828'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect fill='%23000' width='400' height='200'/%3E%3Cg opacity='0.3'%3E%3Ccircle cx='100' cy='50' r='1' fill='white'/%3E%3Ccircle cx='300' cy='40' r='1.5' fill='white'/%3E%3Ccircle cx='50' cy='150' r='1' fill='white'/%3E%3Ccircle cx='350' cy='160' r='1' fill='white'/%3E%3C/g%3E%3Ccircle cx='80' cy='100' r='30' fill='url(%23mercury)'/%3E%3Cellipse cx='70' cy='90' rx='8' ry='10' fill='%23999' opacity='0.4'/%3E%3Ccircle cx='160' cy='100' r='45' fill='url(%23venus)'/%3E%3Cpath d='M 140 80 Q 150 75 160 80' stroke='%23D4A373' stroke-width='2' fill='none' opacity='0.5'/%3E%3Ccircle cx='250' cy='100' r='48' fill='url(%23earth)'/%3E%3Cellipse cx='240' cy='90' rx='15' ry='20' fill='%2334D399' opacity='0.6'/%3E%3Cellipse cx='260' cy='110' rx='12' ry='15' fill='%2334D399' opacity='0.5'/%3E%3Ccircle cx='270' cy='80' r='8' fill='white' opacity='0.8'/%3E%3Ccircle cx='340' cy='100' r='35' fill='url(%23mars)'/%3E%3Cellipse cx='350' cy='95' rx='8' ry='10' fill='%23DC143C' opacity='0.4'/%3E%3Cpath d='M 325 110 L 330 115' stroke='%23A52A2A' stroke-width='2' opacity='0.5'/%3E%3C/svg%3E" alt="Hành tinh đá">
+                <h3>🪨 Chiến Binh Đá - Gần Lửa Mặt Trời</h3>
+                <p>
+                    <strong>Sao Thủy:</strong> Tí hon tốc độ, chạy nhanh nhất quanh Mặt Trời.<br>
+                    <strong>Sao Kim:</strong> "Địa ngục" 462°C, mưa axit và áp suất nghiền nát.<br>
+                    <strong>Trái Đất:</strong> Viên ngọc xanh duy nhất, nơi sự sống bùng nổ.<br>
+                    <strong>Sao Hỏa:</strong> Hành tinh chinh phục tiếp theo của nhân loại.
+                </p>
+            </div>
+
+            <!-- Box 2: Hành tinh khí -->
+            <div class="content-box">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Cdefs%3E%3CradialGradient id='jupiter'%3E%3Cstop offset='0%25' stop-color='%23F4E4C1'/%3E%3Cstop offset='50%25' stop-color='%23D4A373'/%3E%3Cstop offset='100%25' stop-color='%23A0826D'/%3E%3C/radialGradient%3E%3CradialGradient id='saturn'%3E%3Cstop offset='0%25' stop-color='%23FFF9E6'/%3E%3Cstop offset='50%25' stop-color='%23F4D03F'/%3E%3Cstop offset='100%25' stop-color='%23D4AF37'/%3E%3C/radialGradient%3E%3CradialGradient id='uranus'%3E%3Cstop offset='0%25' stop-color='%23B4E7CE'/%3E%3Cstop offset='50%25' stop-color='%2373C6B6'/%3E%3Cstop offset='100%25' stop-color='%234A9B8E'/%3E%3C/radialGradient%3E%3CradialGradient id='neptune'%3E%3Cstop offset='0%25' stop-color='%238EC5FC'/%3E%3Cstop offset='50%25' stop-color='%235499C7'/%3E%3Cstop offset='100%25' stop-color='%232E5984'/%3E%3C/radialGradient%3E%3ClinearGradient id='ring' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23E8D5B7' stop-opacity='0.9'/%3E%3Cstop offset='50%25' stop-color='%23C9A869' stop-opacity='0.6'/%3E%3Cstop offset='100%25' stop-color='%23A0826D' stop-opacity='0.3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='%23000' width='400' height='200'/%3E%3Cg opacity='0.3'%3E%3Ccircle cx='80' cy='30' r='1' fill='white'/%3E%3Ccircle cx='200' cy='20' r='1.5' fill='white'/%3E%3Ccircle cx='320' cy='35' r='1' fill='white'/%3E%3Ccircle cx='150' cy='180' r='1' fill='white'/%3E%3C/g%3E%3Ccircle cx='70' cy='100' r='55' fill='url(%23jupiter)'/%3E%3Cellipse cx='60' cy='90' rx='35' ry='8' fill='%23C17A5C' opacity='0.5'/%3E%3Cellipse cx='65' cy='110' rx='30' ry='6' fill='%23D4A373' opacity='0.4'/%3E%3Cellipse cx='75' cy='95' rx='15' ry='18' fill='%23DC143C' opacity='0.6'/%3E%3Cg%3E%3Cellipse cx='200' cy='100' rx='45' ry='48' fill='url(%23saturn)'/%3E%3Cellipse cx='200' cy='95' rx='25' ry='5' fill='%23E6C57A' opacity='0.3'/%3E%3Cg transform='translate(200 100)'%3E%3Cellipse cx='0' cy='0' rx='75' ry='15' fill='none' stroke='url(%23ring)' stroke-width='12' opacity='0.8'/%3E%3Cellipse cx='0' cy='0' rx='75' ry='15' fill='none' stroke='%23F4E4C1' stroke-width='2' opacity='0.9'/%3E%3Crect x='-75' y='-8' width='150' height='16' fill='url(%23saturn)' mask='url(%23planetMask)'/%3E%3C/g%3E%3C/g%3E%3Ccircle cx='300' cy='100' r='40' fill='url(%23uranus)'/%3E%3Cellipse cx='295' cy='95' rx='15' ry='18' fill='%2399E5D8' opacity='0.5'/%3E%3Ccircle cx='385' cy='100' r='38' fill='url(%23neptune)'/%3E%3Cellipse cx='380' cy='92' rx='12' ry='15' fill='%237BB8E8' opacity='0.6'/%3E%3Cellipse cx='390' cy='105' rx='10' ry='12' fill='%232E5984' opacity='0.4'/%3E%3C/svg%3E" alt="Hành tinh khí">
+                <h3>💨 Đế Chế Khổng Lồ - Vương Quốc Khí</h3>
+                <p>
+                    <strong>Sao Mộc:</strong> Vua của các hành tinh, cơn bão to hơn cả Trái Đất.<br>
+                    <strong>Sao Thổ:</strong> Nàng công chúa vành đai, vẻ đẹp kinh điển vũ trụ.<br>
+                    <strong>Sao Thiên Vương:</strong> Kẻ nổi loạn quay nằm nghiêng, thách thức mọi quy luật.<br>
+                    <strong>Sao Hải Vương:</strong> Hành tinh xa xôi, gió bão siêu thanh 2.100 km/h.
+                </p>
+            </div>
+
+            <!-- Box 3: Mặt Trời -->
+            <div class="content-box">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Cdefs%3E%3CradialGradient id='sunCore'%3E%3Cstop offset='0%25' stop-color='%23FFFFFF'/%3E%3Cstop offset='30%25' stop-color='%23FFFACD'/%3E%3Cstop offset='60%25' stop-color='%23FFD700'/%3E%3Cstop offset='100%25' stop-color='%23FF8C00'/%3E%3C/radialGradient%3E%3CradialGradient id='sunGlow'%3E%3Cstop offset='0%25' stop-color='%23FFA500' stop-opacity='0.8'/%3E%3Cstop offset='50%25' stop-color='%23FF6347' stop-opacity='0.4'/%3E%3Cstop offset='100%25' stop-color='%23FF4500' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='flare'%3E%3Cstop offset='0%25' stop-color='%23FFFF00' stop-opacity='0.9'/%3E%3Cstop offset='100%25' stop-color='%23FF8C00' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect fill='%23000' width='400' height='200'/%3E%3Cg opacity='0.4'%3E%3Ccircle cx='50' cy='40' r='1' fill='white'/%3E%3Ccircle cx='350' cy='50' r='1.5' fill='white'/%3E%3Ccircle cx='80' cy='170' r='1' fill='white'/%3E%3Ccircle cx='320' cy='160' r='1' fill='white'/%3E%3Ccircle cx='150' cy='30' r='1' fill='white'/%3E%3C/g%3E%3Ccircle cx='200' cy='100' r='100' fill='url(%23sunGlow)'/%3E%3Ccircle cx='200' cy='100' r='85' fill='url(%23sunGlow)' opacity='0.6'/%3E%3Ccircle cx='200' cy='100' r='65' fill='url(%23sunCore)'/%3E%3Cg opacity='0.3'%3E%3Cellipse cx='180' cy='85' rx='25' ry='8' fill='%23FF6347' transform='rotate(-20 180 85)'/%3E%3Cellipse cx='220' cy='110' rx='20' ry='6' fill='%23FF4500' transform='rotate(15 220 110)'/%3E%3Cellipse cx='195' cy='120' rx='18' ry='7' fill='%23FF8C00' transform='rotate(-10 195 120)'/%3E%3C/g%3E%3Cg%3E%3Cpath d='M 200 20 L 210 55 L 205 60 L 200 58 L 195 60 L 190 55 Z' fill='url(%23flare)' opacity='0.7'/%3E%3Cpath d='M 200 180 L 210 145 L 205 140 L 200 142 L 195 140 L 190 145 Z' fill='url(%23flare)' opacity='0.7'/%3E%3Cpath d='M 295 100 L 260 110 L 255 105 L 257 100 L 255 95 L 260 90 Z' fill='url(%23flare)' opacity='0.7'/%3E%3Cpath d='M 105 100 L 140 110 L 145 105 L 143 100 L 145 95 L 140 90 Z' fill='url(%23flare)' opacity='0.7'/%3E%3Cpath d='M 260 45 L 235 65 L 232 60 L 235 56 L 232 52 L 237 48 Z' fill='url(%23flare)' opacity='0.5'/%3E%3Cpath d='M 140 155 L 165 135 L 168 140 L 165 144 L 168 148 L 163 152 Z' fill='url(%23flare)' opacity='0.5'/%3E%3C/g%3E%3C/svg%3E" alt="Mặt Trời">
+                <h3>☀️ Trái Tim Rực Lửa</h3>
+                <p>
+                    Ngôi sao mẹ 4,6 tỷ tuổi, nơi 600 triệu tấn hydro biến thành helium mỗi giây, 
+                    giải phóng năng lượng gấp 1 tỷ quả bom nguyên tử. Chiếm 99,86% khối lượng, 
+                    ánh sáng mất 8 phút 20 giây để đến Trái Đất. Mặt Trời - nguồn sống, ánh sáng, 
+                    và sức mạnh điều khiển tất cả.
+                </p>
+            </div>
+
+            <!-- Box 4: Thiên thể khác -->
+            <div class="content-box">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Cdefs%3E%3CradialGradient id='moon'%3E%3Cstop offset='0%25' stop-color='%23E8E8E8'/%3E%3Cstop offset='70%25' stop-color='%23C0C0C0'/%3E%3Cstop offset='100%25' stop-color='%23909090'/%3E%3C/radialGradient%3E%3ClinearGradient id='cometTail' x1='0%25' y1='0%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%2300D4FF' stop-opacity='0'/%3E%3Cstop offset='30%25' stop-color='%2364C8FF' stop-opacity='0.6'/%3E%3Cstop offset='100%25' stop-color='%23FFFFFF' stop-opacity='1'/%3E%3C/linearGradient%3E%3CradialGradient id='cometHead'%3E%3Cstop offset='0%25' stop-color='%23FFFFFF'/%3E%3Cstop offset='50%25' stop-color='%2387CEEB'/%3E%3Cstop offset='100%25' stop-color='%234A9FDB'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect fill='%23000' width='400' height='200'/%3E%3Cg opacity='0.5'%3E%3Ccircle cx='60' cy='30' r='1' fill='white'/%3E%3Ccircle cx='150' cy='25' r='1.5' fill='white'/%3E%3Ccircle cx='250' cy='20' r='1' fill='white'/%3E%3Ccircle cx='340' cy='35' r='1.2' fill='white'/%3E%3Ccircle cx='100' cy='180' r='1' fill='white'/%3E%3Ccircle cx='300' cy='175' r='1.3' fill='white'/%3E%3C/g%3E%3Ccircle cx='80' cy='80' r='28' fill='url(%23moon)'/%3E%3Cellipse cx='72' cy='72' rx='9' ry='11' fill='%23999' opacity='0.5'/%3E%3Cellipse cx='86' cy='85' rx='7' ry='9' fill='%23888' opacity='0.5'/%3E%3Ccircle cx='78' cy='90' r='4' fill='%23777' opacity='0.6'/%3E%3Cg%3E%3Cpolygon points='165,50 177,63 172,80 160,82 152,68' fill='%23A9A9A9'/%3E%3Cellipse cx='165' cy='65' rx='4' ry='5' fill='%23696969' opacity='0.6'/%3E%3Cpolygon points='190,75 200,86 196,100 186,102 180,88' fill='%23999999'/%3E%3Cellipse cx='190' cy='88' rx='3' ry='4' fill='%23606060' opacity='0.5'/%3E%3Cpolygon points='215,55 224,65 220,77 211,78 206,66' fill='%23888888'/%3E%3Cellipse cx='214' cy='67' rx='3' ry='4' fill='%23505050' opacity='0.5'/%3E%3Cg opacity='0.3'%3E%3Ccircle cx='175' cy='95' r='2' fill='%23666'/%3E%3Ccircle cx='205' cy='85' r='1.5' fill='%23666'/%3E%3Ccircle cx='195' cy='70' r='1.8' fill='%23666'/%3E%3C/g%3E%3C/g%3E%3Cg%3E%3Cpath d='M 240 70 Q 260 65 280 63 Q 300 62 320 65' stroke='url(%23cometTail)' stroke-width='12' fill='none' opacity='0.5'/%3E%3Cpath d='M 245 80 Q 265 76 285 75 Q 305 75 325 78' stroke='url(%23cometTail)' stroke-width='8' fill='none' opacity='0.3'/%3E%3Cpath d='M 250 90 Q 270 87 290 87 Q 310 88 328 92' stroke='url(%23cometTail)' stroke-width='6' fill='none' opacity='0.2'/%3E%3Ccircle cx='335' cy='80' r='12' fill='url(%23cometHead)'/%3E%3Ccircle cx='335' cy='80' r='16' fill='%2387CEEB' opacity='0.3'/%3E%3Ccircle cx='332' cy='77' r='4' fill='white' opacity='0.8'/%3E%3C/g%3E%3Cg transform='translate(280 140)'%3E%3Ccircle r='18' fill='%23D2691E' opacity='0.7'/%3E%3Cellipse cx='-3' cy='-3' rx='12' ry='10' fill='%23CD853F' opacity='0.5'/%3E%3Cellipse cx='4' cy='3' rx='8' ry='9' fill='%23A0522D' opacity='0.6'/%3E%3Ctext y='35' font-family='Arial' font-size='11' fill='%23AAA' text-anchor='middle'%3EPluto%3C/text%3E%3C/g%3E%3C/svg%3E" alt="Thiên thể khác">
+                <h3>🌠 Vũ Điệu Thiên Thể</h3>
+                <p>
+                    <strong>200+ Mặt trăng:</strong> Vệ sĩ trung thành, từ Titan khổng lồ đến những viên sỏi nhỏ.<br>
+                    <strong>Vành đai tiểu hành tinh:</strong> Hàng triệu mảnh vỡ - giấc mơ hành tinh dang dở.<br>
+                    <strong>Sao chổi:</strong> Du khách băng giá, vẽ nên đuôi sáng ngoạn mục khi gặp Mặt Trời.<br>
+                    <strong>Pluto & bạn bè:</strong> Hành tinh lùn - những anh hùng bị lãng quên ở rìa vũ trụ.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer" id="location">
+        <h3>🌀 Cuộc Hành Trình Vĩnh Cửu</h3>
+        <p>
+            Chúng ta không đứng yên. Hệ Mặt Trời đang lao với tốc độ 828.000 km/h - 
+            nhanh hơn viên đạn 1.000 lần - quanh trung tâm Dải Ngân Hà. 
+            Mất 230 triệu năm để hoàn thành một vòng quay, nghĩa là từ khi khủng long xuất hiện, 
+            chúng ta mới đi được một vòng duy nhất.
+        </p>
+        <p>
+            Trong khi đó, từng hành tinh nhảy múa theo nhịp riêng: Sao Thủy xoay tít như chong chóng (88 ngày), 
+            Sao Hải Vương lững thững như rùa già (165 năm). Mỗi thiên thể, mỗi quỹ đạo, 
+            mỗi chuyển động tạo nên bản giao hưởng vũ trụ hoàn hảo - ngôi nhà 4,6 tỷ năm tuổi của chúng ta.
+        </p>
+        <div class="footer-info">
+            🚀 Khám Phá · 🌌 Khám Phá · ⭐ Không Ngừng Khám Phá | © 2026 Solar System Explorer
+        </div>
+    </div>
+
+    <script>
+        // Tạo sao nền
+        const starsContainer = document.getElementById('stars');
+        const numStars = 250;
+
+        for (let i = 0; i < numStars; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            
+            const size = Math.random() * 3;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            
+            star.style.animationDelay = Math.random() * 3 + 's';
+            star.style.animationDuration = (2 + Math.random() * 3) + 's';
+            
+            starsContainer.appendChild(star);
+        }
+
+        // Smooth scroll cho navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    // Update active link
+                    document.querySelectorAll('.navbar a').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // Highlight active section on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('div[id]');
+            const scrollPos = window.scrollY + 100;
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+
+                if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                    document.querySelectorAll('.navbar a').forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
